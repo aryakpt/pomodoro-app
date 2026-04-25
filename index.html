@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A professional-grade Pomodoro Timer with dark glassmorphism aesthetic, custom presets, and browser notifications."
+    />
+    <meta
+      name="keywords"
+      content="Pomodoro, Timer, Productivity, Focus, Glassmorphism, Web App"
+    />
+    <meta name="author" content="Gemini CLI" />
+    <title>Pomodoro Timer | Focus & Productivity</title>
+    <!-- Placeholder for favicon -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏱️</text></svg>"
+    />
+    <link rel="stylesheet" href="src/assets/css/style.css" />
+  </head>
+  <body>
+    <div class="background-decor"></div>
+    <main class="container">
+      <div class="glass-card">
+        <h2 id="status">Work Session</h2>
+
+        <div class="timer-display">
+          <svg class="progress-ring" viewBox="0 0 280 280">
+            <circle
+              class="progress-ring__circle-bg"
+              stroke="rgba(255, 255, 255, 0.05)"
+              stroke-width="8"
+              fill="transparent"
+              r="130"
+              cx="140"
+              cy="140"
+            />
+            <circle
+              id="progress-bar"
+              class="progress-ring__circle"
+              stroke="#ff4757"
+              stroke-width="8"
+              stroke-linecap="round"
+              fill="transparent"
+              r="130"
+              cx="140"
+              cy="140"
+            />
+          </svg>
+          <div id="time">25:00</div>
+        </div>
+
+        <div class="controls main-controls">
+          <button id="start-btn" class="btn primary">Start</button>
+          <button id="pause-btn" class="btn secondary" disabled>Pause</button>
+          <button id="reset-btn" class="btn tertiary">Reset</button>
+        </div>
+
+        <div class="presets-section">
+          <h3>Quick Presets</h3>
+          <div class="preset-buttons">
+            <button class="btn preset-btn" data-time="15">15m</button>
+            <button class="btn preset-btn" data-time="20">20m</button>
+            <button class="btn preset-btn" data-time="30">30m</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Custom Settings</h3>
+          <div class="settings-grid">
+            <div class="input-group">
+              <label for="focus-input">Focus</label>
+              <input
+                type="number"
+                id="focus-input"
+                value="25"
+                min="1"
+                max="60"
+              />
+            </div>
+            <div class="input-group">
+              <label for="break-input">Break</label>
+              <input
+                type="number"
+                id="break-input"
+                value="5"
+                min="1"
+                max="30"
+              />
+            </div>
+          </div>
+          <button id="apply-settings" class="btn secondary small">
+            Apply Settings
+          </button>
+        </div>
+      </div>
+    </main>
+    <script src="src/assets/js/script.js"></script>
+  </body>
+</html>
